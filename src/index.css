@@ -1,0 +1,191 @@
+/* ─── Google Fonts (must be first) ──────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+  body {
+    @apply bg-gray-950 text-gray-100 antialiased font-sans;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(31,164,108,0.07) 0%, transparent 60%);
+  }
+  ::selection {
+    @apply bg-brand-500/30 text-white;
+  }
+  ::-webkit-scrollbar        { width: 6px; }
+  ::-webkit-scrollbar-track  { @apply bg-gray-950; }
+  ::-webkit-scrollbar-thumb  { @apply bg-gray-700/80 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-brand-500/60; }
+}
+
+@layer components {
+  /* ── Text ── */
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-400 via-emerald-300 to-cyan-400 bg-clip-text text-transparent;
+    background-size: 200% auto;
+    animation: gradientShift 5s ease infinite;
+  }
+
+  /* ── Cards ── */
+  .card {
+    @apply bg-gray-900/60 rounded-2xl border border-gray-800/60 backdrop-blur-sm
+           transition-all duration-300;
+  }
+  .card-hover {
+    @apply card hover:border-brand-500/40 hover:bg-gray-900/80
+           hover:shadow-xl hover:shadow-brand-500/5 hover:-translate-y-0.5;
+  }
+  .glass {
+    @apply bg-gray-900/70 backdrop-blur-xl border border-gray-700/50;
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5
+           bg-brand-600 hover:bg-brand-500 text-white font-medium
+           rounded-xl text-sm
+           transition-all duration-300
+           hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-500/30
+           active:translate-y-0 active:scale-95;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-5 py-2.5
+           border border-gray-700 hover:border-brand-500/60
+           bg-gray-800/50 hover:bg-gray-800 text-gray-300 hover:text-white
+           font-medium rounded-xl text-sm
+           transition-all duration-300
+           hover:-translate-y-0.5 hover:shadow-md hover:shadow-brand-500/10
+           active:translate-y-0 active:scale-95;
+  }
+
+  /* ── Tags ── */
+  .tag {
+    @apply px-3 py-1 bg-gray-800/80 border border-gray-700/40 rounded-lg
+           text-xs text-gray-400 font-mono
+           transition-all duration-200
+           hover:border-brand-500/40 hover:text-gray-200 hover:bg-gray-800
+           cursor-default;
+  }
+
+  /* ── Section headings ── */
+  .section-label {
+    @apply inline-flex items-center gap-2
+           text-xs font-semibold uppercase tracking-widest text-brand-400 mb-3;
+  }
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-gray-100 leading-tight;
+  }
+
+  /* ── Gradient border card ── */
+  .card-glow {
+    position: relative;
+  }
+  .card-glow::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(31,164,108,0.4), rgba(34,211,238,0.2), transparent 60%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .card-glow:hover::before {
+    opacity: 1;
+  }
+
+  /* ── Shimmer highlight ── */
+  .shimmer-text {
+    background: linear-gradient(
+      90deg,
+      theme(colors.gray.400) 0%,
+      theme(colors.brand.300) 40%,
+      theme(colors.cyan.300) 50%,
+      theme(colors.brand.300) 60%,
+      theme(colors.gray.400) 100%
+    );
+    background-size: 200% auto;
+    @apply bg-clip-text text-transparent;
+    animation: shimmer 3s linear infinite;
+  }
+
+  /* ── Noise overlay (subtle texture) ── */
+  .noise::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.4;
+    border-radius: inherit;
+  }
+
+  /* ── Input fields ── */
+  .input-field {
+    @apply w-full px-4 py-3 bg-gray-800/60 border border-gray-700/50 rounded-xl
+           text-gray-100 placeholder-gray-600 text-sm
+           focus:outline-none focus:border-brand-500/70 focus:ring-2 focus:ring-brand-500/20
+           transition-all duration-200;
+  }
+}
+
+@layer utilities {
+  /* Animation delays */
+  .delay-75  { animation-delay: 75ms; }
+  .delay-100 { animation-delay: 100ms; }
+  .delay-150 { animation-delay: 150ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+  .delay-600 { animation-delay: 600ms; }
+  .delay-700 { animation-delay: 700ms; }
+  .delay-800 { animation-delay: 800ms; }
+
+  /* Glow utilities */
+  .glow-brand {
+    box-shadow: 0 0 20px -4px rgba(31,164,108,0.4),
+                0 0 40px -8px rgba(31,164,108,0.2);
+  }
+  .glow-cyan {
+    box-shadow: 0 0 20px -4px rgba(34,211,238,0.3),
+                0 0 40px -8px rgba(34,211,238,0.15);
+  }
+  .text-glow {
+    text-shadow: 0 0 20px rgba(31,164,108,0.5);
+  }
+
+  /* Grid dot pattern background */
+  .bg-grid {
+    background-image:
+      radial-gradient(circle, rgba(31,164,108,0.12) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Animated gradient background */
+  .bg-animated-gradient {
+    background: linear-gradient(
+      -45deg,
+      rgba(31,164,108,0.08),
+      rgba(6,39,27,0.95),
+      rgba(6,18,52,0.9),
+      rgba(31,164,108,0.06)
+    );
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+  }
+
+  /* Perspective for 3d tilt */
+  .perspective { perspective: 1000px; }
+  .preserve-3d { transform-style: preserve-3d; }
+}
