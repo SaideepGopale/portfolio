@@ -1,10 +1,17 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import emailjs from '@emailjs/browser';
 import { PERSON } from '../../data';
 import { IconGitHub, IconLinkedIn, IconMail, IconPhone, IconPin } from '../icons';
 import Section from '../ui/Section';
 
+// ─── EmailJS config ───────────────────────────────────────────────────────────
+// Replace these with your actual values from https://www.emailjs.com/
+const EMAILJS_SERVICE_ID  = 'service_4v85u96';
+const EMAILJS_TEMPLATE_ID = 'template_2nj4575';
+const EMAILJS_PUBLIC_KEY  = '2dZlcN7MDGx5EWFry';
+
 type FormState = { name: string; email: string; message: string };
-type Status = 'idle' | 'sending' | 'done';
+type Status = 'idle' | 'sending' | 'done' | 'error';
 
 // ─── Intersection reveal hook ─────────────────────────────────────────────────
 function useReveal(threshold = 0.15) {
@@ -332,9 +339,26 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('sending');
-    await new Promise((r) => setTimeout(r, 1400));
-    setStatus('done');
-    setForm({ name: '', email: '', message: '' });
+
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name:    form.name,
+          from_email:   form.email,
+          message:      form.message,
+          to_name:      'Saideep',
+          reply_to:     form.email,
+        },
+        EMAILJS_PUBLIC_KEY,
+      );
+      setStatus('done');
+      setForm({ name: '', email: '', message: '' });
+    } catch (err) {
+      console.error('EmailJS error:', err);
+      setStatus('error' as Status);
+    }
   };
 
   const contactItems = [
@@ -551,6 +575,13 @@ export default function Contact() {
                         </span>
                       )}
                     </button>
+
+                    {/* Error message */}
+                    {status === 'error' && (
+                      <p className="text-center text-sm text-red-400 mt-2">
+                        Something went wrong. Please try again or email me directly.
+                      </p>
+                    )}
                   </form>
                 )}
               </div>
