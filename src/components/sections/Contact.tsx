@@ -341,23 +341,36 @@ export default function Contact() {
     setStatus('sending');
 
     try {
+      // Email sent to you
       await emailjs.send(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
         {
-          from_name:    form.name,
-          from_email:   form.email,
-          message:      form.message,
-          to_name:      'Saideep',
-          reply_to:     form.email,
+          from_name:  form.name,
+          from_email: form.email,
+          message:    form.message,
+          to_name:    'Saideep',
+          reply_to:   form.email,
         },
         EMAILJS_PUBLIC_KEY,
       );
+
+      // Auto reply sent to visitor
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        'template_6n8ra04',
+        {
+          from_name:  form.name,
+          from_email: form.email,
+        },
+        EMAILJS_PUBLIC_KEY,
+      );
+
       setStatus('done');
       setForm({ name: '', email: '', message: '' });
     } catch (err) {
       console.error('EmailJS error:', err);
-      setStatus('error' as Status);
+      setStatus('error');
     }
   };
 
