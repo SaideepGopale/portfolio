@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
+import { Award, Briefcase, GraduationCap, ShieldCheck } from 'lucide-react';
 import { PERSON } from '../../data';
 import { IconDownload } from '../icons';
 import Section from '../ui/Section';
 
 const STATS = [
-  { label: 'Internships',    value: 2,    suffix: '',  sub: 'Industrial experience' },
-  { label: 'Projects Built', value: 2,    suffix: '+', sub: 'Full-stack apps' },
+  { label: 'Security Roles', value: 2,    suffix: '',  sub: 'SOC experience' },
+  { label: 'Experience',     value: 1,    suffix: '+', sub: 'Year across roles' },
   { label: 'CGPA',           value: 7.79, suffix: '',  sub: 'B.Tech CSE', decimal: true },
-  { label: 'Certifications', value: 2,    suffix: '',  sub: 'React, Node, MERN' },
+  { label: 'Certifications', value: 2,    suffix: '',  sub: 'Cybersecurity training' },
 ];
 
 // ─── Icons for each stat card ──────────────────────────────────────────────────
-const STAT_ICONS = ['💼', '🚀', '🎓', '📜'];
+const STAT_ICONS = [Briefcase, ShieldCheck, GraduationCap, Award];
 
 // ─── CountUp (unchanged logic) ────────────────────────────────────────────────
 function CountUp({ to, decimal = false, suffix = '' }: { to: number; decimal?: boolean; suffix?: string }) {
@@ -91,10 +92,10 @@ function SkillBar({ label, pct, delay }: { label: string; pct: number; delay: nu
 }
 
 const SKILLS = [
-  { label: 'React / Next.js', pct: 85 },
-  { label: 'Node.js / Express', pct: 80 },
-  { label: 'MongoDB', pct: 75 },
-  { label: 'JavaScript', pct: 70 },
+  { label: 'SOC Operations', pct: 86 },
+  { label: 'Network & Log Analysis', pct: 82 },
+  { label: 'Phishing Investigation', pct: 78 },
+  { label: 'Incident Response Concepts', pct: 76 },
 ];
 
 // ─── Section reveal hook ───────────────────────────────────────────────────────
@@ -235,20 +236,20 @@ export default function About() {
               </p>
 
               <h2 className="section-title mb-6">
-                Passionate about building{' '}
-                <span className="gradient-text">things for the web</span>
+                Building a stronger{' '}
+                <span className="gradient-text">security mindset</span>
               </h2>
 
               <p className="text-gray-400 leading-relaxed mb-5 text-[15px]">
-                I'm an aspiring Full Stack Developer with a strong foundation in the MERN stack
-                (MongoDB, Express.js, React.js, Node.js). I love solving real-world problems through
-                clean, efficient code and building applications that deliver real value to users.
+                I'm a cybersecurity professional focused on SOC operations, alert triage, log analysis,
+                network traffic analysis, phishing investigation, and incident-handling concepts.
+                I approach investigations with curiosity, structure, and careful documentation.
               </p>
               <p className="text-gray-500 leading-relaxed mb-6 text-[15px]">
-                Currently pursuing my B.Tech in Computer Science at Pimpri Chinchwad University, I've
-                sharpened my skills through internships, personal projects, and industry-recognised
-                certifications. I'm seeking an entry-level opportunity to contribute to innovative
-                projects and grow within a dynamic development team.
+                After completing a cybersecurity internship at Devcons Software Solutions, I received a
+                PPO and now work as a Cybersecurity / SOC Analyst. I continue developing practical
+                expertise in SIEM and Splunk concepts, Wireshark, Active Directory, MITRE ATT&CK, and
+                NIST incident-response principles.
               </p>
 
               {/* Skill bars */}
@@ -313,8 +314,11 @@ export default function About() {
                   </div>
 
                   {/* Icon */}
-                  <div className="stat-icon text-xl mb-3 select-none leading-none">
-                    {STAT_ICONS[i]}
+                  <div className="stat-icon text-xl mb-3 select-none leading-none text-brand-400">
+                    {(() => {
+                      const Icon = STAT_ICONS[i];
+                      return <Icon className="w-5 h-5" />;
+                    })()}
                   </div>
 
                   {/* Count */}

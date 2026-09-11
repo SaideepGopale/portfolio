@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { GraduationCap, ScrollText } from 'lucide-react';
 import { CERTS, EDUCATION } from '../../data';
 import { IconAward } from '../icons';
 import Section from '../ui/Section';
@@ -163,7 +164,11 @@ function EduCard({
           transitionDelay: `${index * 110 + 150}ms`,
         }}
       >
-        {edu.icon}
+        {edu.icon === 'graduation' ? (
+          <GraduationCap className="w-6 h-6 text-brand-400" />
+        ) : (
+          <ScrollText className="w-6 h-6 text-brand-400" />
+        )}
       </div>
 
       {/* Info */}

@@ -114,10 +114,11 @@ function ParticleMesh() {
 }
 
 // ─── Orbit badges (unchanged array) ──────────────────────────────────────────
-const ORBIT_BADGES = ['React', 'Node.js', 'MongoDB', 'Express', 'JavaScript', 'Tailwind'];
+const ORBIT_BADGES = ['SIEM', 'Wireshark', 'MITRE ATT&CK', 'NIST', 'Active Directory', 'Phishing'];
 
 export default function Hero() {
-  const role = useTypewriter(['MERN Stack Developer', 'Full Stack Engineer', 'React & Node.js Dev']);
+  const role = useTypewriter(['SOC Analyst', 'Cybersecurity Analyst', 'Security Investigator']);
+  const [imageFailed, setImageFailed] = useState(false);
 
   return (
     <>
@@ -327,7 +328,7 @@ export default function Hero() {
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
 
           {/* ── Orbit badges — same markup, upgraded to proper CSS-var orbit ── */}
-          <div className="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none">
+          <div className="hidden lg:block absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none z-0 opacity-30">
             {ORBIT_BADGES.map((badge, i) => (
               <span
                 key={badge}
@@ -345,7 +346,7 @@ export default function Hero() {
           </div>
 
           {/* ── Avatar — same markup, new animation classes ── */}
-          <div className="afu afu-0 mb-8">
+          <div className="afu afu-0 mb-8 relative z-10">
             <div className="relative inline-block avatar-wrap">
               {/* Outer ring — now spins CW */}
               <div className="ring-cw absolute -inset-3 rounded-full border border-brand-500/20 pointer-events-none" />
@@ -357,11 +358,23 @@ export default function Hero() {
               <div className="absolute -inset-0.5 rounded-full bg-gradient-to-br from-brand-400 to-cyan-400 opacity-80" />
               {/* Photo (unchanged) */}
               <div className="relative w-28 h-28 lg:w-36 lg:h-36 rounded-full overflow-hidden border-2 border-gray-900">
-                <img
-                  src="https://media.licdn.com/dms/image/v2/D4D03AQF3KsxhbFRBJg/profile-displayphoto-scale_200_200/B4DZ1nLWIvG4AY-/0/1775552525656?e=1782950400&v=beta&t=RG0KWM1eJjxaVE_EOadoNBPt_dVQz0nnFCrZZmrJFQ8"
-                  alt="Saideep Gopale"
-                  className="w-full h-full object-cover"
-                />
+                {imageFailed ? (
+                  <div
+                    className="w-full h-full flex items-center justify-center bg-gray-800 text-3xl font-bold text-brand-400"
+                    role="img"
+                    aria-label="Saideep Gopale"
+                  >
+                    SG
+                  </div>
+                ) : (
+                  <img
+                    src="/profile.jpg"
+                    alt="Saideep Gopale"
+                    className="w-full h-full object-cover"
+                    style={{ objectPosition: 'center 32%' }}
+                    onError={() => setImageFailed(true)}
+                  />
+                )}
               </div>
               {/* Online dot — now ripple pulse */}
               <span className="dot-ripple absolute bottom-1 right-1 w-4 h-4 bg-brand-500 rounded-full border-2 border-gray-950" />
@@ -369,7 +382,7 @@ export default function Hero() {
           </div>
 
           {/* ── Status badge (unchanged markup) ── */}
-          <div className="afu afu-1 mb-4">
+          <div className="afu afu-1 mb-4 relative z-10">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/25 text-brand-400 text-xs font-semibold tracking-wider uppercase backdrop-blur-sm">
               {/* Upgraded: double-ring ping instead of plain pulse dot */}
               <span className="relative flex h-1.5 w-1.5">
@@ -381,7 +394,7 @@ export default function Hero() {
           </div>
 
           {/* ── Name — wrapped in GlitchText, gradient-text class kept ── */}
-          <h1 className="afu afu-2 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-3">
+          <h1 className="afu afu-2 relative z-10 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-3">
             <span className="text-gray-100">Hi, I'm </span>
             <GlitchText text="Saideep">Saideep</GlitchText>
             <br />
@@ -389,7 +402,7 @@ export default function Hero() {
           </h1>
 
           {/* ── Typewriter — cursor upgraded to step blink ── */}
-          <div className="afu afu-3 h-8 flex items-center justify-center mb-4">
+          <div className="afu afu-3 relative z-10 min-h-8 flex items-center justify-center mb-4">
             <p className="text-lg sm:text-xl text-gray-300 font-light">
               <span className="text-brand-400 font-medium">{role}</span>
               <span className="cursor-blink" />
@@ -397,12 +410,12 @@ export default function Hero() {
           </div>
 
           {/* ── Tagline (unchanged) ── */}
-          <p className="afu afu-4 max-w-xl mx-auto text-gray-500 leading-relaxed mb-8 text-sm sm:text-base">
+          <p className="afu afu-4 relative z-10 max-w-xl mx-auto text-gray-500 leading-relaxed mb-8 text-sm sm:text-base">
             {PERSON.tagline}
           </p>
 
           {/* ── Info chips — added info-chip class + stagger pop-in ── */}
-          <div className="afu afu-5 flex flex-wrap justify-center items-center gap-2.5 mb-10">
+          <div className="afu afu-5 relative z-10 flex flex-wrap justify-center items-center gap-2.5 mb-10">
             {[
               { icon: IconPin,   label: 'Pune, India' },
               { icon: IconMail,  label: PERSON.email },
@@ -422,9 +435,9 @@ export default function Hero() {
           </div>
 
           {/* ── CTA buttons — btn-primary now has shimmer; btn-outline gets lift ── */}
-          <div className="afu afu-6 flex flex-wrap justify-center gap-3">
-            <a href="#projects" className="btn-primary px-7 py-3 text-sm font-semibold rounded-xl text-white">
-              View Projects
+          <div className="afu afu-6 relative z-10 flex flex-wrap justify-center gap-3">
+            <a href="#experience" className="btn-primary px-7 py-3 text-sm font-semibold rounded-xl text-white">
+              View Experience
             </a>
             <a
               href={PERSON.github}

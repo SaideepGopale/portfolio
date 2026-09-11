@@ -48,7 +48,7 @@ export default function Nav() {
         </a>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-0.5" role="navigation">
+        <nav className="hidden lg:flex items-center gap-0.5" role="navigation">
           {NAV.map((n) => {
             const isActive = active === n.toLowerCase();
             return (
@@ -80,7 +80,7 @@ export default function Nav() {
 
         {/* Mobile menu toggle */}
         <button
-          className="md:hidden p-2 text-gray-400 hover:text-gray-100 hover:bg-gray-800/50 rounded-lg transition-all"
+          className="lg:hidden p-2 text-gray-400 hover:text-gray-100 hover:bg-gray-800/50 rounded-lg transition-all"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
@@ -92,7 +92,7 @@ export default function Nav() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden bg-gray-950/98 backdrop-blur-2xl border-t border-gray-800/60 animate-slide-down">
+        <div className="lg:hidden bg-gray-950/98 backdrop-blur-2xl border-t border-gray-800/60 animate-slide-down">
           <div className="px-4 py-4 space-y-1">
             {NAV.map((n) => {
               const isActive = active === n.toLowerCase();

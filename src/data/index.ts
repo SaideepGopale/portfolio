@@ -2,86 +2,73 @@
 
 export const PERSON = {
   name: 'Saideep Sunil Gopale',
-  title: 'MERN Stack Developer',
+  title: 'SOC Analyst | Cybersecurity Analyst',
   tagline:
-    'Aspiring Full Stack Developer building scalable web applications with clean, efficient code.',
+    'Cybersecurity professional focused on alert triage, log analysis, network traffic, phishing investigation, and incident-response workflows.',
   location: 'Pune, India',
   phone: '+91 9322369301',
   email: 'saideepgopale2216@gmail.com',
   linkedin: 'https://linkedin.com',
   github: 'https://github.com',
-  resume: '/Saideep_Resume.pdf',
+  resume: '/Saideep_Gopale_SOC_Resume.pdf',
 };
 
-export const NAV = ['About', 'Skills', 'Projects', 'Experience', 'Education', 'Contact'];
+export const NAV = ['About', 'Skills', 'Experience', 'Education', 'Contact'];
 
 export const SKILLS = {
   technical: [
-    'HTML',
-    'CSS',
-    'JavaScript',
-    'React.js',
-    'Tailwind CSS',
-    'Node.js',
-    'Express.js',
-    'MongoDB',
-    'Firebase',
+    'Alert Triage',
+    'Log Analysis',
+    'Event Investigation',
+    'Incident Handling',
+    'Phishing Analysis',
+    'Vulnerability Management',
+    'SIEM Concepts',
+    'Splunk Fundamentals',
   ],
   tools: [
-    'Git',
-    'GitHub',
-    'Postman',
-    'Thunder Client',
-    'VS Code',
-    'Razorpay',
-    'Cloudinary',
-    'Vercel',
-    'Twilio API',
+    'Wireshark',
+    'MITRE ATT&CK',
+    'NIST Incident Response',
+    'Active Directory',
+    'OSI Model',
+    'TCP/IP',
+    'DNS',
+    'DHCP / DORA',
+    'Windows',
+    'Linux',
   ],
 };
 
-export const PROJECTS = [
-  {
-    name: 'Carnomia',
-    subtitle: 'Pre-Delivery Inspection Application',
-    description:
-      'A responsive full-stack web application for managing Pre-Delivery Inspections of vehicles. Implements secure OTP-based login authentication using Twilio API, ensuring user verification. Features a CRUD-enabled admin dashboard to manage admins and engineers efficiently.',
-    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS', 'Twilio API'],
-    image:
-      'https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=800',
-    highlight: 'OTP Auth · Admin Dashboard · CRUD',
-  },
-  {
-    name: 'Prescripto',
-    subtitle: 'Doctor Appointment Booking System',
-    description:
-      'Full-stack appointment system with role-based access for doctors and patients. Features dynamic doctor listings with filters, modals, and profile previews. RESTful APIs built with Express.js and MongoDB handle doctor registration, login, appointment scheduling, and profile management.',
-    tech: ['React.js', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB'],
-    image:
-      'https://images.pexels.com/photos/7089401/pexels-photo-7089401.jpeg?auto=compress&cs=tinysrgb&w=800',
-    highlight: 'Role-Based Access · REST API · Full Stack',
-  },
-];
-
 export const EXPERIENCE = [
   {
-    role: 'Intern — E-commerce Application',
-    company: 'SMART SOFTWARE SERVICES (I) Pvt. Ltd.',
+    role: 'Cybersecurity / SOC Analyst',
+    company: 'Devcons Software Solutions Pvt. Ltd.',
     location: 'Pune',
-    period: 'May 2025 – Aug 2025',
+    period: 'May 2026 – Present',
     description:
-      'Developed a dynamic e-commerce web application as part of a real-time industrial project. Gained hands-on experience in full-stack development, SDLC processes, and professional coding standards. Collaborated with technical teams under a professional guide.',
-    tags: ['Full Stack', 'SDLC', 'E-commerce'],
+      'Working in a cybersecurity-focused role with exposure to SOC processes, security monitoring, network and log analysis, and incident-investigation workflows. Applying knowledge of phishing, vulnerability management, security frameworks, and structured documentation.',
+    tags: ['SOC Operations', 'Log Analysis', 'Incident Investigation', 'SIEM'],
     current: true,
   },
   {
-    role: 'Frontend Development Intern',
-    company: 'MRND Lab Pvt. Ltd.',
+    role: 'Cybersecurity Intern',
+    company: 'Devcons Software Solutions Pvt. Ltd.',
     location: 'Pune',
-    period: 'Jul 2022 – Aug 2022',
+    period: 'Jan 2026 – Mar 2026',
     description:
-      'Completed 6-week industrial training focused on web development for the LPG GAS KYC Form system. Contributed to improving the digital onboarding process through UI/UX enhancements using HTML, CSS, and JavaScript.',
-    tags: ['HTML', 'CSS', 'JavaScript', 'UI/UX'],
+      'Completed a cybersecurity internship covering SOC fundamentals, security monitoring, network traffic analysis, phishing, log analysis, and incident-response concepts. Received a Pre-Placement Offer after demonstrating strong learning and performance.',
+    tags: ['SOC Fundamentals', 'Wireshark', 'Phishing', 'Network Analysis'],
+    current: false,
+  },
+  {
+    role: 'Full Stack Developer Intern',
+    company: 'Smart Software Services (I) Pvt. Ltd.',
+    location: 'Pune',
+    period: 'May 2025 – Aug 2025',
+    description:
+      'Developed and tested REST APIs and collaborated through Git-based workflows. Built practical experience with authentication, APIs, debugging, and application workflows that support an understanding of web and application security fundamentals.',
+    tags: ['REST APIs', 'Authentication', 'Debugging', 'Git'],
     current: false,
   },
 ];
@@ -93,7 +80,7 @@ export const EDUCATION = [
     location: 'Pune',
     period: 'Sept 2023 – May 2026',
     score: 'CGPA: 7.79',
-    icon: '🎓',
+    icon: 'graduation',
   },
   {
     degree: 'Diploma — Computer Science',
@@ -101,19 +88,11 @@ export const EDUCATION = [
     location: 'Pune',
     period: 'Jun 2023',
     score: '75.00%',
-    icon: '📜',
-  },
-  {
-    degree: 'Class X',
-    institution: 'Shri Dharmnath Vidyalaya, Jawala',
-    location: 'Tal. Parner, Dist. Ahilyanagar',
-    period: 'Mar 2020',
-    score: '85.40%',
-    icon: '🏫',
+    icon: 'certificate',
   },
 ];
 
 export const CERTS = [
-  { name: 'Mastering React and Node.js Firebase Authentication', year: '2025' },
-  { name: 'MERN Stack Bootcamp 2025', year: '2025' },
+  { name: 'Google Cybersecurity Professional Certificate', year: 'July 2026' },
+  { name: 'Network Traffic Analysis with Wireshark — Coursera / SkillUp', year: 'July 2026' },
 ];

@@ -1,5 +1,6 @@
 import { PERSON } from '../../data';
 import { IconGitHub, IconLinkedIn, IconMail } from '../icons';
+import { Heart } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -26,7 +27,7 @@ export default function Footer() {
               </h3>
 
               <p className="text-gray-400 text-sm mt-2">
-                MERN Stack Developer • Building scalable web applications
+                SOC Analyst • Investigating security events and strengthening response workflows
               </p>
             </div>
 
@@ -90,7 +91,7 @@ export default function Footer() {
 
             <p className="text-sm text-gray-500">
               Designed & Developed with{' '}
-              <span className="text-red-500 animate-pulse">♥</span> using
+              <Heart className="inline-block w-3.5 h-3.5 text-red-500 animate-pulse" fill="currentColor" /> using
               React & Tailwind CSS
             </p>
           </div>

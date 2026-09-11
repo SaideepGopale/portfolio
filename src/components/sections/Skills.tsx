@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
+import { BrainCircuit, ClipboardList, Handshake, SearchCheck } from 'lucide-react';
 import { SKILLS } from '../../data';
 import { IconCode, IconWrench } from '../icons';
 import Section from '../ui/Section';
 
 const STRENGTHS = [
-  { label: 'Self Learner & Adaptive', emoji: '🚀' },
-  { label: 'Good Communication',      emoji: '💬' },
-  { label: 'Team Collaboration',      emoji: '🤝' },
-  { label: 'Problem Solving',         emoji: '🧩' },
+  { label: 'Security Investigation', icon: SearchCheck },
+  { label: 'Analytical Problem Solving', icon: BrainCircuit },
+  { label: 'Documentation', icon: ClipboardList },
+  { label: 'Communication & Collaboration', icon: Handshake },
 ];
 
 // ─── Intersection reveal hook ─────────────────────────────────────────────────
@@ -280,12 +281,12 @@ function SkillCard({
 // ─── Strength pill with typing cursor entrance ────────────────────────────────
 function StrengthPill({
   label,
-  emoji,
+  icon: Icon,
   index,
   visible,
 }: {
   label: string;
-  emoji: string;
+  icon: React.ComponentType<{ className?: string }>;
   index: number;
   visible: boolean;
 }) {
@@ -322,7 +323,7 @@ function StrengthPill({
         minWidth: '180px',
       }}
     >
-      <span>{emoji}</span>
+      <Icon className="w-4 h-4 text-brand-400 flex-shrink-0" />
       <span className="font-mono text-xs tracking-wide">
         {typed}
         {/* Blinking cursor while typing */}
@@ -356,7 +357,7 @@ function HeadingReveal() {
                     ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}
         style={{ transitionDelay: '100ms' }}
       >
-        Tools of my trade
+        Security toolkit
       </h2>
 
       {/* Animated underline rule */}
@@ -370,7 +371,7 @@ function HeadingReveal() {
                       ${visible ? 'opacity-100' : 'opacity-0'}`}
           style={{ transitionDelay: '250ms' }}
         >
-          The stack I use to turn ideas into production-ready applications.
+          Concepts and tools I use to investigate, document, and respond to security events.
         </p>
         <div
           className="h-px bg-gradient-to-l from-transparent to-cyan-500/40 transition-all duration-700"
@@ -468,7 +469,7 @@ export default function Skills() {
                 <StrengthPill
                   key={s.label}
                   label={s.label}
-                  emoji={s.emoji}
+                  icon={s.icon}
                   index={i}
                   visible={strengthsVisible}
                 />
